@@ -1,0 +1,37 @@
+{
+  "model_key": "optimized_logistic_regression",
+  "family": "logistic_regression",
+  "strategy": "full_features",
+  "detail": "全部特征 + 调参",
+  "params": {
+    "alpha": 0.003,
+    "eta0": 0.1,
+    "average": true,
+    "epochs": 20,
+    "feature_strategy": "full_features",
+    "n_features": 708
+  },
+  "feature_config": {
+    "version": 1,
+    "image_size": 32,
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": 8,
+    "hog_cells_per_block": 2,
+    "color_grid": 2,
+    "color_bins": 16,
+    "raw_grid": 8
+  },
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "prediction_helper": "src.modeling.predict_from_bundle"
+}

@@ -1,0 +1,36 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local IDE settings
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+
+# Jupyter / VS Code checkpoints
+.ipynb_checkpoints/
+*checkpoint.py
+
+# CIFAR-10 raw data and regenerable feature caches
+cifar-10-batches-py/
+data/
+
+# Local run logs (may contain machine-specific absolute paths)
+outputs/logs/
+
+# Course report, assignment files, and local report tooling
+*.docx
+*.pdf
+report_preview/
+scripts/build_report.py
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,43 @@
+{
+  "selected_baseline": "logistic_regression",
+  "optimized_model": "optimized_logistic_regression",
+  "optimization_strategy": "full_features",
+  "optimization_detail": "全部特征 + 调参",
+  "optimized_parameters": {
+    "alpha": 0.003,
+    "eta0": 0.1,
+    "average": true,
+    "epochs": 20,
+    "feature_strategy": "full_features",
+    "n_features": 708
+  },
+  "baseline_test_accuracy": 0.5973,
+  "optimized_test_accuracy": 0.5992,
+  "accuracy_improvement": 0.0018999999999999018,
+  "baseline_test_macro_f1": 0.594518835783228,
+  "optimized_test_macro_f1": 0.5960119425642021,
+  "macro_f1_improvement": 0.0014931067809741405,
+  "total_runtime_seconds": 335.1876884000376,
+  "feature_config": {
+    "version": 1,
+    "image_size": 32,
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": 8,
+    "hog_cells_per_block": 2,
+    "color_grid": 2,
+    "color_bins": 16,
+    "raw_grid": 8
+  },
+  "dataset_split": {
+    "official_train_total": 50000,
+    "train": 45000,
+    "validation": 5000,
+    "official_test": 10000,
+    "validation_ratio": 0.1,
+    "seed": 42,
+    "stratified": true
+  },
+  "feature_cache_hit": true,
+  "random_seed": 42,
+  "model_file": "outputs/models/optimized_model.joblib"
+}
