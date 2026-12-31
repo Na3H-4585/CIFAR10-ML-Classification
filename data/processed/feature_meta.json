@@ -1,0 +1,47 @@
+{
+  "dataset": "CIFAR-10",
+  "source_dir": "cifar-10-batches-py",
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "feature_config": {
+    "version": 1,
+    "image_size": 32,
+    "hog_orientations": 9,
+    "hog_pixels_per_cell": 8,
+    "hog_cells_per_block": 2,
+    "color_grid": 2,
+    "color_bins": 16,
+    "raw_grid": 8
+  },
+  "feature_dimension": 708,
+  "split": {
+    "official_train_total": 50000,
+    "train": 45000,
+    "validation": 5000,
+    "official_test": 10000,
+    "validation_ratio": 0.1,
+    "seed": 42,
+    "stratified": true
+  },
+  "features": {
+    "hog_dimension": 324,
+    "color_histogram_dimension": 192,
+    "downsampled_rgb_dimension": 192,
+    "total_dimension": 708
+  },
+  "files": {
+    "train": "train_features.npz",
+    "validation": "val_features.npz",
+    "test": "test_features.npz"
+  }
+}

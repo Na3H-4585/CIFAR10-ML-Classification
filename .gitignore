@@ -17,9 +17,9 @@ env/
 .ipynb_checkpoints/
 *checkpoint.py
 
-# CIFAR-10 raw data and regenerable feature caches
-cifar-10-batches-py/
-data/
+# Experimental data are tracked deliberately:
+# - cifar-10-batches-py/ is stored in regular Git
+# - data/processed/*.npz is stored via Git LFS
 
 # Local run logs (may contain machine-specific absolute paths)
 outputs/logs/

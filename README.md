@@ -6,7 +6,7 @@
 
 GitHub 仓库：[https://github.com/Na3H-4585/CIFAR10-ML-Classification](https://github.com/Na3H-4585/CIFAR10-ML-Classification)
 
-> 本仓库包含可公开的实验代码与结果产物，不包含实验报告、作业题目 PDF、CIFAR-10 原始数据、特征缓存及本机 IDE 配置。
+> 本仓库包含可公开的实验代码、实验结果、官方 CIFAR-10 原始数据及通过 Git LFS 管理的处理后特征缓存；不包含实验报告、作业题目 PDF 及本机 IDE 配置。
 
 ## 一键运行
 
@@ -30,7 +30,7 @@ python main.py --raw-dir ".\cifar-10-batches-py"
 python main.py --n-jobs 4
 ```
 
-原始数据需放在 `cifar-10-batches-py/`（仓库未包含，见下节）。首次运行会自动生成：
+原始数据位于 `cifar-10-batches-py/`（已随仓库提供），处理后特征位于 `data/processed/`。首次运行若缓存不存在会自动生成：
 
 - `data/processed/train_features.npz`：45,000 条训练特征
 - `data/processed/val_features.npz`：5,000 条验证特征
@@ -39,13 +39,22 @@ python main.py --n-jobs 4
 
 后续运行会自动复用特征缓存。完整实验在本机约需 5.5 分钟（45,000 × 708 特征，纯 CPU），具体时间与硬件有关。
 
-## 数据准备
+## 数据说明
 
-仓库不包含原始图像数据与特征缓存（`cifar-10-batches-py/` 约 180MB，`data/processed/train_features.npz` 约 122MB，超出 GitHub 单文件 100MB 限制），需要按以下步骤自行准备：
+仓库包含完整的实验数据：
 
-1. 下载官方 Python 版数据：<https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz>
-2. 解压后目录结构应为 `cifar-10-batches-py/{data_batch_1..5, test_batch, batches.meta}`，放在项目根目录下（或用 `--raw-dir` 指向该目录）。
-3. 执行 `python main.py`，首次运行会自动提取特征并写入 `data/processed/`，约 122MB，之后复用缓存。
+- `cifar-10-batches-py/`：官方 CIFAR-10 Python 版原始数据，共 8 个文件（约 177.6 MiB），使用普通 Git 存储。
+- `data/processed/feature_meta.json`：数据划分、特征配置与数据来源元信息。
+- `data/processed/train_features.npz`、`val_features.npz`、`test_features.npz`：划分后的 708 维手工特征缓存，共约 163.0 MiB，使用 Git LFS 存储。
+
+克隆仓库后，如 LFS 文件尚未自动下载，请先执行：
+
+```bash
+git lfs install
+git lfs pull
+```
+
+仓库内已包含原始数据与特征缓存，可直接执行 `python main.py` 复现实验。官方原始数据来源：<https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz>。
 
 `outputs/` 下的图表、指标与优化模型已随仓库提供，可不开训练直接查看本次实验结果；`outputs/logs/run.log` 为本地运行日志，含本机绝对路径，已被 `.gitignore` 排除。
 
